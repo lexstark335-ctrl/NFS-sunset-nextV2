@@ -1,7 +1,7 @@
 {
   "project": "NFS sunset next",
-  "version": "1.1.0",
-  "generatedAt": "2026-11-07T15:10:45.812Z",
+  "version": "1.2.0",
+  "generatedAt": "2026-12-03T03:05:05.613Z",
   "baseline": "fc38fa815385b4dbd380bfc564c5ac51b0d4bd50",
   "files": [
     {
@@ -36,13 +36,13 @@
     },
     {
       "file": "PLAY.html",
-      "bytes": 8689629,
-      "sha256": "e74556879a9783ff96c92db1a41a1e3df99d82268fa8d7e35a86295dd7cb72c4"
+      "bytes": 8693451,
+      "sha256": "e2586f1c182ad4a522f55e0d5d656a899aea0320ea24a0be5210dda0ed7eea5f"
     },
     {
       "file": "README.md",
-      "bytes": 9684,
-      "sha256": "1e3f12f811424844ed119e78dd390c28f94b79705e0b768c0de5c2cb84e36f62"
+      "bytes": 10303,
+      "sha256": "ea8748b3901eb87261779150a6e04ef90fbdf665ee8a0450eacd5eadd2c44ca1"
     },
     {
       "file": "START-GAME.cmd",
@@ -86,13 +86,13 @@
     },
     {
       "file": "assets/racer-testable.js",
-      "bytes": 38427,
-      "sha256": "1cce26fa970a69f36942f32cbf2241d2f44e2640226a592a703f22589e423cac"
+      "bytes": 38446,
+      "sha256": "28047cf2483e60df92fb50fedf8957c798138c39fa9e8365aa0a105f9a58d772"
     },
     {
       "file": "assets/sceneApp-7cpBE01P.js",
-      "bytes": 81813,
-      "sha256": "b6d5e527fd3644cf7a77011b0dd1c0c87526d0ae826988af6cd45c4328f645c0"
+      "bytes": 81850,
+      "sha256": "9c9ff5256fc1d74c5ea7191b02257336d6813e449cb38662b661acfa892d4988"
     },
     {
       "file": "assets/three-BJx-OGLx.js",
@@ -131,8 +131,8 @@
     },
     {
       "file": "index.html",
-      "bytes": 5359,
-      "sha256": "ba51d2c7eb2016f14b13104490a85e7bd3bc871e2d0421f79d1a0225e5a6dbcc"
+      "bytes": 5410,
+      "sha256": "c80897f17906963066b2508a359f1ba519fdb3cc517d8795882fbe01ab4cc0f9"
     },
     {
       "file": "licenses/THREE-MIT.txt",
@@ -146,8 +146,8 @@
     },
     {
       "file": "recovery.css",
-      "bytes": 5522,
-      "sha256": "2f2d6d47e134426802e18443e17e10b0aa8e5b6c050f9359e69bd7f34dca2f31"
+      "bytes": 6979,
+      "sha256": "3f99a0405570077dc810e48fe86ea5e43e91923629f7f73653bda9efa83de8d1"
     },
     {
       "file": "scripts/http-smoke.cjs",
@@ -156,23 +156,28 @@
     },
     {
       "file": "scripts/integrate.cjs",
-      "bytes": 7218,
-      "sha256": "d22c5ca13feb99174f8c2db0a59c46bf6c519137851e618a16926d645ccacc77"
+      "bytes": 7470,
+      "sha256": "732b9cd9ac297ffc5cb6425767d26a229bc7fe9d1562793f380672d7a1db3688"
     },
     {
       "file": "scripts/page.cjs",
-      "bytes": 3387,
-      "sha256": "96fff94367ca813514f31ae249e120bfacb65a2fa8cb7e35c418311634764933"
+      "bytes": 3730,
+      "sha256": "a388219b0da7167a35f18a36e492699dc0224d7ec00e2fb04fc702ab51cb129b"
     },
     {
       "file": "scripts/validate.cjs",
-      "bytes": 4540,
-      "sha256": "c7f1a04b207df87349d818cbfd20584b278e729f569d38c8034c51d0cd60cfdc"
+      "bytes": 4590,
+      "sha256": "7d6657bc15ae14becc2c9c3206382bfb0cad01cefbc1132213cd54e55d175a8e"
     },
     {
       "file": "serve.cjs",
       "bytes": 2148,
       "sha256": "b103d8719c5a3170d69d548c823a8b0a77f0b7955adeeb05e28b3f573653e93d"
+    },
+    {
+      "file": "src/audio-controls.js",
+      "bytes": 2112,
+      "sha256": "c7bd2766358c6d5983d94acceaa7101954ed4d2da7853965d3d5bb9cd2ffb434"
     },
     {
       "file": "src/career.js",
@@ -191,13 +196,13 @@
     },
     {
       "file": "src/music.js",
-      "bytes": 8268,
-      "sha256": "1ece2e27cc0d7f367c2e4a166462715f470821deef2243219ba1d3817fa4e3d4"
+      "bytes": 8739,
+      "sha256": "2d90defbb4438c1db8cd3ead5f2041b11f67fb70026641c98626146b95e8cdfc"
     },
     {
       "file": "src/runtime.js",
-      "bytes": 5173,
-      "sha256": "9378144081c538b7accb40048a9e22be59555d9bce421121a385bc9509c31d4e"
+      "bytes": 4227,
+      "sha256": "01017e34d52d22beb34b2832662376266671b3fc652f267b3e929bc79cc340af"
     },
     {
       "file": "src/three.js",
@@ -215,24 +220,29 @@
       "sha256": "3c94e73b428675489bb6ff4cfd9b4a75af72855cbf2e037ec71ce07553d30b98"
     },
     {
+      "file": "tests/audio-controls.test.cjs",
+      "bytes": 2921,
+      "sha256": "ffee152fa442cd303738e5abe25f185caff752ffb5dc53941e6923b728875cd8"
+    },
+    {
       "file": "tests/career.test.cjs",
       "bytes": 2805,
       "sha256": "91627977d141b63fa65c1039f9971ca6cc63290fc5eec63827bbffbda26d76df"
     },
     {
       "file": "tests/dom-fixture.cjs",
-      "bytes": 3531,
-      "sha256": "b733162ffda36849c06c89ed66bc283d61189585fbca757d543e701a5467e0a5"
+      "bytes": 3559,
+      "sha256": "0a22bf842ddc5842976823dcd2d230cc7654aa417bd5f290995bcb4f8061176f"
     },
     {
       "file": "tests/game.test.cjs",
-      "bytes": 11169,
-      "sha256": "6ec62a46b5469ac6485331006b3cafe6818b92cdb82e36864f372006148ed8d4"
+      "bytes": 11553,
+      "sha256": "6b6ac9053e39e937d4902d93234851288f640c71830894738e9f471525412e88"
     },
     {
       "file": "tests/music.test.cjs",
-      "bytes": 5248,
-      "sha256": "61e7130f67b3a31ee612d43d385d930b2809afc13a18189e9775e8ef5ce975de"
+      "bytes": 6448,
+      "sha256": "6cc8699b135cc5309b5c475c84eab2bc69b106950d3b247cdaa7ad9424ae3ed4"
     },
     {
       "file": "tests/package.test.cjs",
@@ -246,8 +256,8 @@
     },
     {
       "file": "validation.json",
-      "bytes": 1952,
-      "sha256": "e385bc0121f5288ed46162fe71c860d2b97a4d181175263452cd8376a5abbca0"
+      "bytes": 2035,
+      "sha256": "25478b005c0555b5154508125431796f69192cbb8e929a4db51431b3d3a4af6b"
     },
     {
       "file": "vendor/base.html",
@@ -266,8 +276,8 @@
     },
     {
       "file": "verification/MANUAL-CHECKS.md",
-      "bytes": 2889,
-      "sha256": "7cca8569b9a4f77e4bfba76f09b490a1103940eb6350e317669748f3dfdf9c07"
+      "bytes": 3223,
+      "sha256": "eb7d1773c256b7dec8ce8bb72f32ba0a7b931aff305da6fbf2e45ebb9e21c685"
     },
     {
       "file": "verification/garage-overlay-fix.md",
@@ -286,8 +296,8 @@
     },
     {
       "file": "verification/node-tests.tap",
-      "bytes": 7516,
-      "sha256": "07a32a3741848ff6c5fe81a9e45aa675a1e55f6fb540a3497930968e82406689"
+      "bytes": 8722,
+      "sha256": "d31405754ab77a4b255c83dc1bdacd0d2f81e563bcdc34b945cffb934626930e"
     }
   ]
 }

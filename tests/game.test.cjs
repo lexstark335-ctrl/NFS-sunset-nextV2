@@ -141,3 +141,9 @@ test('focused home button Enter cannot trigger retry, while steering still works
  api.debug.retry();const before=api.snapshot().x;
  fixture.dispatch('keydown',{key:'ArrowLeft',target,preventDefault(){}});run(.1);fixture.dispatch('keyup',{key:'ArrowLeft'});assert.ok(api.snapshot().x<before);
 });
+
+test('touching audio panel padding is excluded from the screen steering gesture',()=>{
+ const {sim,run}=setup();sim.enter();run(4.8);
+ fixture.dispatch('window:pointerdown',{target:{closest:selector=>selector.includes('#integrated-music')?{}:null},preventDefault(){throw Error('Audio panel touch must not start steering');},clientX:1});
+ fixture.dispatch('window:pointerup',{});
+});

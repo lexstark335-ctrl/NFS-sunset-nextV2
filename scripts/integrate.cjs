@@ -37,7 +37,9 @@ replace('const Li=()=>{try{','const Li=()=>{if(trialPrevious!==null)return;try{'
 between('Ki=()=>{','Ot(),Ke(),Fe()',`Ki=()=>{if(z!=="running")return;integration.career?.checkpoint();const o=Math.floor(Nt);if(trialPrevious===null){if(o>Y){Y=o;try{window.localStorage.setItem(Un,String(Y))}catch{}}Z+=o;try{window.localStorage.setItem(J,String(Z))}catch{}}ws=-1;`);
 replace('const na=o=>{if(z==="off")return;','const na=o=>{if(o.target?.closest("#integrated-music,#integrated-garage,#integrated-career")||((o.key==="Enter"||o.key===" ")&&o.target?.closest("button,input,select,a")))return;if(o.key==="p"||o.key==="P"){o.preventDefault();z==="running"?Ji():z==="paused"&&Pn();return;}if(z==="off")return;');
 // 机器人使用 document 捕获阶段点击；弹层及网页控件不能穿透到 3D 命中检测。
-replace('onClick(t){if(!this.group.visible)return;', 'onClick(t){if(t.target?.closest("button,input,a,[role=dialog]"))return;if(!this.group.visible)return;');
+replace('onClick(t){if(!this.group.visible)return;', 'onClick(t){if(t.target?.closest("button,input,a,[role=dialog],#integrated-music"))return;if(!this.group.visible)return;');
+// 音频小面板的留白同样不是转向区，避免手机触摸按钮边缘时误转向。
+replace('o.target.closest("button, input, label, a, select")','o.target.closest("button, input, label, a, select, #integrated-music")');
 // 原车库的 RAF/额外场景不再启动；新的预览器只在开库/切车时重绘。
 between('Xi=()=>{',',Ss=()=>',`Xi=()=>{if(z==="running"||z==="intro"||z==="exit")return;restoreTrial();Le=true;integration.openGarage();},oo=()=>{Le=false;integration.closeGarage();}`);
 replace('qi=()=>{oo(),','qi=()=>{restoreTrial();oo(),');

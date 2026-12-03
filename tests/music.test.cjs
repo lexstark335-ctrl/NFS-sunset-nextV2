@@ -46,16 +46,26 @@ test('110 BPM song evolves beyond 32 bars with bounded active voices and backgro
  const before=radio.step;radio.ctx.advance(600);radio.schedule();assert.ok(radio.step-before<=2);
  await radio.toggle();radio.ctx.advance(.05);assert.equal(radio.voices.size,0);radio.dispose();
 });
-test('boost changes tone without restarting; pause ducks music and mute does not mute separate engine/SFX',async()=>{
+test('boost preserves song position; the two-button mute gates music, engine and SFX together',async()=>{
  const radio=new SynthRadio();await radio.toggle();await radio.setSFX(true);await radio.setEngine(true);
  const step=radio.step,next=radio.next,engine=radio.engine;
  radio.update({state:'running',speed:110,boost:1});assert.equal(radio.step,step);assert.equal(radio.next,next);
  assert.equal(radio.filter.frequency.value,4300);assert.ok(engine.gain.gain.value>0);
  radio.update({state:'paused',speed:110,boost:1});assert.equal(radio.music.gain.value,radio.volume*.25);assert.equal(engine.gain.gain.value,0);
  radio.update({state:'running',speed:50,boost:0});assert.equal(radio.music.gain.value,radio.volume);
- radio.mute();assert.equal(radio.music.gain.value,0);assert.ok(radio.effects.gain.value>0);assert.ok(engine.gain.gain.value>0);
+ const timer=radio.timer;radio.mute();assert.equal(radio.master.gain.value,0);assert.equal(radio.music.gain.value,0);assert.equal(radio.effects.gain.value,0);assert.equal(engine.gain.gain.value,0);
+ assert.equal(radio.timer,timer);assert.equal(radio.step,step);assert.equal(radio.playing,true);
+ radio.mute();assert.ok(radio.master.gain.value>0);assert.ok(radio.music.gain.value>0);assert.ok(radio.effects.gain.value>0);assert.ok(engine.gain.gain.value>0);assert.equal(radio.timer,timer);
  await radio.setEngine(true);assert.equal(radio.engine,engine);await radio.setEngine(false);assert.equal(radio.engine,null);
  assert.ok(Object.values(engine).every(node=>node.disconnected));radio.dispose();assert.equal(radio.voices.size,0);
+});
+
+test('one music action enables every sound and pause releases the engine as well as the scheduler',async()=>{
+ const radio=new SynthRadio(),before=contexts;radio.mute();assert.equal(contexts,before);
+ await radio.toggle();assert.equal(radio.playing,true);assert.equal(radio.sfx,true);assert.equal(radio.engineEnabled,true);assert.ok(radio.engine);assert.equal(radio.master.gain.value,0);
+ radio.mute();radio.update({state:'running',speed:90});assert.ok(radio.engine.gain.gain.value>0);
+ const engine=radio.engine;await radio.toggle();radio.ctx.advance(.05);
+ assert.equal(radio.playing,false);assert.equal(radio.sfx,false);assert.equal(radio.engineEnabled,false);assert.equal(radio.engine,null);assert.equal(radio.timer,null);assert.equal(radio.ctx.sources.size,0);assert.ok(Object.values(engine).every(node=>node.disconnected));radio.dispose();
 });
 test('source end disconnects every per-note node; engine toggles do not leave duplicate sources',async()=>{
  const radio=new SynthRadio();await radio.toggle();const voices=[...radio.voices];

@@ -1,5 +1,5 @@
 /* 保留原 ROKU 的主场景/HUD；以下仅为入口、迁入的车库与音乐控件。 */
-#recovery-launcher{position:fixed;inset:5vh 1rem auto;z-index:20;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;color:#8fffee;font-family:var(--font-main),monospace;text-shadow:0 0 12px #0dd}
+#recovery-launcher{position:fixed;inset:max(12px,5svh,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) auto max(16px,env(safe-area-inset-left));z-index:20;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2svh,16px);max-height:calc(95dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);overflow-y:auto;overscroll-behavior:contain;text-align:center;color:#8fffee;font-family:var(--font-main),monospace;text-shadow:0 0 12px #0dd}
 #recovery-launcher .tv-entry{font-size:clamp(20px,4vw,40px);padding:.5em 1.2em;border:1px solid #68fff0;background:#090419c9;border-radius:8px}
 #recovery-launcher small{font-size:12px;color:#bfd4dc}body.racer-active #recovery-launcher{display:none}
 button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #ff64da;outline-offset:3px}
@@ -29,9 +29,22 @@ body.racer-garage-open #racer-overlay{opacity:0;visibility:hidden;pointer-events
 .integrated-car h3{font-size:15px;color:#f6d5ff;margin:5px 0 8px}.integrated-car small{color:#78959a;font:9px monospace;letter-spacing:1px}.integrated-car p{color:#adbacb;font:11px monospace;line-height:1.8;margin:10px 0}
 .integrated-car>div{display:flex;gap:8px}.integrated-car button{flex:1;font-size:11px}.integrated-car button.trial{border-color:#ba78c5;color:#f2bcff;background:#281531}
 .integrated-panel footer{margin-top:18px;color:#859ba5;font-size:11px;line-height:1.8}
-#integrated-music{position:fixed;z-index:100;right:22px;top:90px;width:220px;padding:12px;border:1px solid #61d9d64d;border-radius:7px;background:#070b16ca;box-shadow:0 0 15px #00f5d311;color:#b5e8df;font:10px monospace;backdrop-filter:blur(7px)}
-#integrated-music p{margin:0 0 10px;letter-spacing:1px;color:#70ebdf}#integrated-music div{display:flex;align-items:center;gap:6px;margin-top:6px}
-#integrated-music button{background:#10242e;border:1px solid #2a5f68;color:#c5f0ec;border-radius:3px;padding:6px;font:10px monospace;white-space:nowrap}#integrated-music input{min-width:0;width:100%;accent-color:#66dfcc}
-#trial-indicator{position:fixed;z-index:90;left:50%;top:85px;transform:translateX(-50%);font:12px monospace;color:#ffbded;background:#1b0d29c9;border:1px solid #ce63bb;padding:7px 12px;border-radius:4px}
-#integrated-pause{position:fixed;z-index:110;right:22px;top:45px;color:#9bffed;background:#0b1a23bb;border:1px solid #528f8e;border-radius:4px;width:32px;height:30px}
-@media(max-width:600px){.integrated-modal{padding:12px}.integrated-panel{padding:15px;border-radius:14px;max-height:92vh}.integrated-panel h2{font-size:16px}#integrated-vehicles{gap:9px}.integrated-car{padding:7px}.integrated-car h3{font-size:11px}.integrated-car>div{flex-direction:column}.integrated-car p{font-size:9px}#integrated-music{top:105px;right:12px;width:175px;padding:8px}#trial-indicator{top:75px;left:15px;transform:none;font-size:10px}.integrated-panel footer{font-size:10px}}
+/* 同一组半透明双按钮放入实际布局，不靠 z-index 或负偏移“让出”生涯按钮。 */
+#home-audio-slot,#racer-audio-slot{display:flex;justify-content:center;min-width:0}
+#integrated-music{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;max-width:220px;padding:4px;border:1px solid #61d9d64d;border-radius:8px;background:#070b168c;box-shadow:0 0 15px #00f5d311;color:#b5e8df;font:12px var(--font-main),monospace;backdrop-filter:blur(7px);pointer-events:auto}
+#integrated-music button{min-width:76px;min-height:44px;background:#10242e99;border:1px solid #2a5f68;color:#c5f0ec;border-radius:5px;padding:8px 10px;font:inherit;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+#integrated-music button[aria-pressed=true]{border-color:#7affec;background:#144b4c99;color:#b7fff0;box-shadow:inset 0 0 12px #3df2}
+#integrated-music #music-mute[aria-pressed=true]{border-color:#f98ad8;background:#481c3e99;color:#ffc0ec}
+#music-status{flex-basis:100%;margin:4px;font-size:11px;color:#ffbfdc;text-shadow:none}#music-status[hidden]{display:none}
+.racer-hud-top{flex-wrap:wrap}
+.racer-tools-row{display:flex;flex-basis:100%;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;pointer-events:none}
+#trial-indicator{font:11px var(--font-main),monospace;color:#ffbded;background:#1b0d298c;border:1px solid #ce63bb;padding:7px 10px;border-radius:4px;pointer-events:none}
+#integrated-pause{flex:0 0 44px;min-height:44px;color:#9bffed;background:#0b1a23bb;border:1px solid #528f8e;border-radius:5px;pointer-events:auto;touch-action:manipulation}
+@media(max-width:600px){
+ #recovery-launcher{font-size:clamp(12px,3.5vw,16px)}#recovery-launcher small{font-size:10px;line-height:1.8}
+ .home-secondary-actions{width:min(100%,420px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #menu-garage,#menu-career{min-height:44px;padding:10px 6px;font-size:clamp(11px,3.2vw,14px)}
+ .racer-tools-row{justify-content:center}#trial-indicator{flex-basis:100%;text-align:center;padding:3px 6px;font-size:10px}
+ .integrated-modal{padding:12px}.integrated-panel{padding:15px;border-radius:14px;max-height:92vh}.integrated-panel h2{font-size:16px}#integrated-vehicles{gap:9px}.integrated-car{padding:7px}.integrated-car h3{font-size:11px}.integrated-car>div{flex-direction:column}.integrated-car p{font-size:9px}.integrated-panel footer{font-size:10px}
+}
+@media(max-height:450px) and (orientation:landscape){#recovery-launcher{gap:6px;inset-block-start:max(8px,env(safe-area-inset-top))}#recovery-launcher .tv-entry{font-size:20px;padding:8px 20px}.racer-tools-row{gap:4px}.racer-hud{padding-top:max(8px,env(safe-area-inset-top))}}
