@@ -1,6 +1,7 @@
 import {VehicleLibrary} from './models.js';
 import {Garage} from './garage.js';
 import {SynthRadio} from './music.js';
+import {AudioControls} from './audio-controls.js';
 import {Career} from './career.js';
 import {TailLightTrails,RENDER_LAYER} from './trails.js';
 export {LayerRenderPass,RENDER_LAYER} from './trails.js';
@@ -30,6 +31,7 @@ export const integration={
     document.getElementById('racer-home-btn').hidden=state.state!=='over';
     this.trails.update({state:state.state==='off'?'menu':state.state,speed:running||state.state==='paused'?state.speed:0,distance:state.distance,car:{top:state.car.topSpeed*1.7/1.65}},this.api.getCar(),this.api.camera);
     this.radio.update(state);
+    this.audioControls?.dock(state.state);
     // 面向验收的只读 DOM 指标，不把内部实现信息放进玩家操作流程。
     const canvas=document.querySelector('canvas.webgl');
     Object.assign(canvas.dataset,{engine:'Three.js r184',vehicle:String(state.selected),trial:String(state.trial),state:state.state,models:this.library.status.join(','),trailLength:this.trails.length.toFixed(2),audioVoices:String(this.radio.voices.size),previewRenders:String(this.garage.renders)});
@@ -37,18 +39,14 @@ export const integration={
     const pause=document.getElementById('integrated-pause');pause.hidden=!['running','paused'].includes(state.state);pause.textContent=state.state==='paused'?'▷':'Ⅱ';
   },
   wireUI(){
-    const $=id=>document.getElementById(id),error=e=>{$('music-status').textContent='音频不可用：'+e.message;};
+    const $=id=>document.getElementById(id);
+    this.audioControls=new AudioControls(this.radio,on=>{this.sfxEnabled=on;this.api.setEffects(on);});
     $('menu-garage').onclick=()=>this.api.openGarage();$('integrated-garage-close').onclick=()=>this.api.closeGarage();
     $('racer-home-btn').onclick=()=>this.returnHome();
     $('menu-career').onclick=()=>{if(this.api.snapshot().state==='off')this.career.open();};
     $('integrated-career-close').onclick=()=>this.career.close();
     $('career-back').onclick=()=>this.career.close();
     $('integrated-pause').onclick=()=>this.api.snapshot().state==='paused'?this.api.resume():this.api.pause();
-    $('music-toggle').onclick=async()=>{try{const on=await this.radio.toggle();$('music-toggle').textContent=on?'音乐 Ⅱ':'音乐 ▷';$('music-toggle').setAttribute('aria-pressed',String(on));$('music-status').textContent='FM / NIGHT CIRCUIT · 110 BPM';}catch(e){error(e);}};
-    $('music-volume').oninput=e=>this.radio.setVolume(Number(e.target.value));
-    $('music-mute').onclick=()=>{const off=this.radio.mute();$('music-mute').textContent=off?'取消静音':'静音';$('music-mute').setAttribute('aria-pressed',String(off));};
-    $('effects-toggle').onclick=async()=>{try{const on=!this.sfxEnabled;await this.radio.setSFX(on);this.sfxEnabled=on;this.api.setEffects(on);$('effects-toggle').textContent='音效 '+(on?'ON':'OFF');$('effects-toggle').setAttribute('aria-pressed',String(on));}catch(e){error(e);}};
-    $('engine-toggle').onclick=async()=>{try{const on=!this.radio.engineEnabled;await this.radio.setEngine(on);$('engine-toggle').textContent='引擎 '+(on?'ON':'OFF');$('engine-toggle').setAttribute('aria-pressed',String(on));}catch(e){error(e);}};
     document.addEventListener('visibilitychange',()=>{if(document.hidden)this.career.checkpoint();this.radio.applyLevels();});
     document.addEventListener('keydown',e=>{
       const careerPanel=$('integrated-career');

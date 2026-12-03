@@ -8,7 +8,7 @@ module.exports=function setup(){
   }
   setAttribute(k,v){this[k]=v;}getAttribute(k){return this[k];}
   addEventListener(type,fn){(this.listeners??={})[type]=fn;}removeEventListener(){}
-  append(...children){this.children.push(...children);children.forEach(x=>x.parentNode=this);}appendChild(child){this.append(child);return child;}
+  append(...children){children.forEach(x=>{x.remove();this.children.push(x);x.parentNode=this;});}appendChild(child){this.append(child);return child;}
   replaceChildren(...children){this.children=[];this.append(...children);}remove(){if(this.parentNode)this.parentNode.children=this.parentNode.children.filter(x=>x!==this);}
   focus(){document.activeElement=this;}closest(){return null;}
   querySelector(selector){return (this.queries??={})[selector]??=(new Node(selector==='b'?'b':'div'));}
@@ -21,7 +21,7 @@ module.exports=function setup(){
  global.document={body,documentElement:new Node('html'),hidden:false,activeElement:body,getElementById:id=>ids.get(id)||null,createElement:tag=>new Node(tag),querySelector:s=>s==='canvas.webgl'?canvas:null,querySelectorAll:()=>[],addEventListener:(k,f)=>{if(!listeners.has(k))listeners.set(k,[]);listeners.get(k).push(f);},removeEventListener(){}};
  const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)};
  global.window={innerWidth:1280,innerHeight:720,devicePixelRatio:1,localStorage:storage,addEventListener(){},removeEventListener(){},setTimeout:()=>0,requestAnimationFrame:()=>0,matchMedia:()=>({matches:false})};
- global.addEventListener=(k,f)=>{const key='window:'+k;if(!listeners.has(key))listeners.set(key,[]);listeners.get(key).push(f);};global.requestAnimationFrame=()=>0;global.cancelAnimationFrame=()=>{};
+ global.addEventListener=window.addEventListener=(k,f)=>{const key='window:'+k;if(!listeners.has(key))listeners.set(key,[]);listeners.get(key).push(f);};global.requestAnimationFrame=()=>0;global.cancelAnimationFrame=()=>{};
  global.Audio=class{pause(){}play(){return Promise.resolve();}};
  global.ProgressEvent=class{constructor(type,data){this.type=type;Object.assign(this,data);}};
  // GLB 中的几何真实解析；这里只跳过纹理像素解码，无法验证最终材质画面。

@@ -1,10 +1,10 @@
 {
-  "date": "2026-11-07T15:10:45.596Z",
+  "date": "2026-12-03T03:05:05.485Z",
   "engine": "Three.js r184, original bundled dependency",
-  "syntaxFiles": 25,
+  "syntaxFiles": 27,
   "tests": {
-    "total": 31,
-    "passed": 31,
+    "total": 36,
+    "passed": 36,
     "failed": 0,
     "log": "verification/node-tests.tap",
     "environment": "Node.js; real original simulation and GLB geometry, DOM/GPU/audio interfaces mocked"
@@ -17,16 +17,16 @@
   },
   "http": {
     "status": "verified",
-    "resources": 25,
+    "resources": 26,
     "mounts": [
       {
         "mount": "/",
-        "resources": 25,
+        "resources": 26,
         "response": 200
       },
       {
         "mount": "/NFS-sunset-nextV2/",
-        "resources": 25,
+        "resources": 26,
         "response": 200
       }
     ],
@@ -35,9 +35,13 @@
   },
   "browser": {
     "status": "blocked",
-    "observedOn": "2026-11-07",
+    "observedOn": "2026-12-03",
     "error": "net::ERR_CONNECTION_TIMED_OUT",
-    "url": "http://127.0.0.1:4180/",
+    "url": "http://127.0.0.1:4186/NFS-sunset-nextV2/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
     "screenshots": [],
     "testedVisually": false,
     "historicalEvidence": "verification/garage-overlay-fixed.jpg 来自原仓库，不能代表本次功能实测"
@@ -54,8 +58,8 @@
   ],
   "singleFile": {
     "file": "PLAY.html",
-    "bytes": 8689629,
-    "sha256": "e74556879a9783ff96c92db1a41a1e3df99d82268fa8d7e35a86295dd7cb72c4",
+    "bytes": 8693451,
+    "sha256": "e2586f1c182ad4a522f55e0d5d656a899aea0320ea24a0be5210dda0ed7eea5f",
     "status": "资源内嵌和依赖闭合测试通过；尚未浏览器运行"
   }
 }

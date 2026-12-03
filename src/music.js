@@ -34,12 +34,17 @@ export class SynthRadio {
   applyLevels() {
     if(!this.ctx)return;const t=this.ctx.currentTime;
     const duck=this.state.state==='paused'||document.hidden? .25:1;
+    // “静音”现在覆盖所有合成声部，保持节拍调度继续；解除后从当前位置恢复。
+    this.master.gain.setTargetAtTime(this.muted?0:.65,t,.04);
     this.music.gain.setTargetAtTime(this.playing&&!this.muted?this.volume*duck:0,t,.10);
-    this.effects.gain.setTargetAtTime(this.sfx?.28:0,t,.05);
+    this.effects.gain.setTargetAtTime(this.playing&&this.sfx&&!this.muted?.28:0,t,.05);
+    if(this.engine)this.engine.gain.gain.setTargetAtTime(this.playing&&this.engineEnabled&&!this.muted&&!document.hidden&&this.state.state==='running'?.025:0,t,.10);
     this.filter.frequency.setTargetAtTime(2100+this.state.boost*2200,t,.3);
   }
   async toggle() {
-    await this.init();this.playing=!this.playing;
+    await this.init();const on=!this.playing;
+    // 一个音乐按钮同时控制背景音乐、引擎及碰撞提示；首次交互之前不创建声源。
+    await this.setEngine(on);this.sfx=on;this.playing=on;
     if(this.playing){this.next=this.ctx.currentTime+.035;this.schedule();this.timer=setInterval(()=>this.schedule(),25);}
     else {clearInterval(this.timer);this.timer=null;this.stopMusicVoices();}
     this.applyLevels();return this.playing;
@@ -59,12 +64,11 @@ export class SynthRadio {
   }
   update(state){
     const old=this.state;this.state={state:state.state,speed:state.speed||0,boost:state.boost||0};this.applyLevels();
-    if(this.engine){const t=this.ctx.currentTime,run=state.state==='running';
+    if(this.engine){const t=this.ctx.currentTime;
       this.engine.osc.frequency.setTargetAtTime(30+Math.min(160,this.state.speed)*1.15,t,.12);
       this.engine.filter.frequency.setTargetAtTime(140+this.state.speed*2,t,.15);
-      this.engine.gain.gain.setTargetAtTime(run?.025:0,t,.15);
     }
-    if(this.sfx&&old.state==='running'&&state.state==='over')this.drum('snare',this.ctx.currentTime,.18,this.effects);
+    if(this.playing&&this.sfx&&!this.muted&&old.state==='running'&&state.state==='over')this.drum('snare',this.ctx.currentTime,.18,this.effects);
   }
   // 短音包络归零后逐一断开音频节点，长期运行和反复播放都不会累积节点。
   track(source,nodes,end,music=true){
